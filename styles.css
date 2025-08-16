@@ -1,0 +1,69 @@
+/* Basic reset */
+*{box-sizing:border-box;margin:0;padding:0;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+html,body,#app{height:100%}
+body{
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  color:#fff;
+}
+.app-wrapper{width:100%;max-width:900px;padding:30px}
+.calculator{
+  width:100%;
+  /* emulate iPad spacing */
+}
+.display{
+  padding:30px 20px 10px 20px;
+  text-align:right;
+  color:#cfcfcf;
+}
+.expression{
+  font-size:22px;
+  opacity:0.8;
+}
+.result{
+  font-size:64px;
+  font-weight:300;
+  color:#fff;
+  margin-top:6px;
+}
+.keys{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr) 80px; /* last column reserved visually for operators */
+  gap:18px 16px;
+  padding:20px;
+  align-items:center;
+  position:relative;
+}
+.btn{
+  background:#1f1f1f;
+  border-radius:28px;
+  border:none;
+  height:64px;
+  font-size:22px;
+  color:#ddd;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.4);
+}
+.btn:active{transform:translateY(1px)}
+.btn-fn{background:#4a4a4a;color:#fff}
+.btn-op{background:#ff9b00;color:#fff;height:56px;border-radius:20px;width:64px}
+.btn-equals{background:#ff9b00;color:#fff;border-radius:28px}
+.btn-icon{background:#1f1f1f}
+.operators{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  position:absolute;
+  right:20px;
+  top:86px;
+}
+/* Make numeric buttons larger and rounded pill-style like screenshot */
+.btn-num{border-radius:30px}
+/* Adjust layout for smaller screens */
+@media (max-width:600px){
+  .result{font-size:48px}
+  .btn{height:56px;font-size:20px}
+  .operators{right:12px}
+}
